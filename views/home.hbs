@@ -1,0 +1,72 @@
+<div class="card-shadow">
+    <div class="card-header bg-success text-white text-center">   
+        <h2 class="mb-0">Historial de Consumo Eléctrico</h2>
+        <small>Organizado desde el más antiguo al más reciente </small>
+    </div>
+    <div class="d-flex justify-content-end mb-3 mt-1">
+        <button type="button" class="btn btn-outline-primary btn-sm shadow-sm" onclick="llenarDatosPrueba()">Llenar datos de prueba
+
+        </button>
+    </div>
+    <div class="card-body">
+        {{#if error}}
+        <div class="alert alert-danger m-3" role="alert">
+            {{error}}
+        </div>
+        {{/if}}
+        <form action="/calcular" method="POST">
+            <div class="row mb-4">
+                <div class="col-md-6 fw-bold">Fecha</div>
+                <div class="col-md-6 fw-bold">Valor kWh</div>
+            </div>
+            {{#each filas}}
+            <div class="row mb-3 align-items-center">
+                <div class="col-md-6">
+                    <label class="form-label d-md-none">Fecha {{this}}</label>
+                    <input type="date" name="fechas" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label d-md-none">Valor {{this}}</label>
+                    <input type="number" step="any" name="consumos" class="form-control" min="0" placeholder="Ej. 150.35" required>
+                </div>
+            </div>
+            {{/each}}
+
+            <hr>
+            <div class="mb-4">
+                <label for="modoPrediccion" class="form-label fw-bold">Modo de Predicción</label>
+                <select name="modoPrediccion" id="modoPrediccion" class="form-select">
+                    <option value="SMA" selected>Promedio Móvil Simple (SMA)</option>
+                    <option value="Regresion">Regresión Lineal</option>
+                    <option value="Variacion">Variación Porcentual</option>
+                    <option value="Tendencia">Detección de Tendencia</option>
+                </select>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Calcular Predicción</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    function llenarDatosPrueba() {
+        const inputsFecha = document.querySelectorAll('input[name="fechas"]');
+        const inputsConsumo = document.querySelectorAll('input[name="consumos"]');
+
+        let fechaSimulada = new Date();
+        fechaSimulada.setMonth(fechaSimulada.getMonth() - 11);
+
+        for (let i = 0; i < 12; i++) {
+            const year = fechaSimulada.getFullYear();
+            const month = String(fechaSimulada.getMonth() + 1).padStart(2, '0');
+            const day = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0'); 
+            
+            inputsFecha[i].value = `${year}-${month}-${day}`;
+            
+            fechaSimulada.setMonth(fechaSimulada.getMonth() + 1);
+
+            const consumoAleatorio = (Math.random() * 750 + 150).toFixed(2);
+            inputsConsumo[i].value = consumoAleatorio;
+        }
+    }
+</script>

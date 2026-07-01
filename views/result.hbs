@@ -1,0 +1,89 @@
+<div class="card shadow">
+    <div class="card-header bg-success text-white">
+        <h2 class="mb-0">Resultados de la Predicción</h2>
+    </div>
+
+    <div class="card-body">
+        <h4 class="mb-4">Modo analizado: <strong>{{modo}}</strong></h4>
+
+        <div class="alert alert-info border-info">
+            <h5 class="mb-0">{{datos.mensaje}}</h5>
+        </div>
+
+        {{#if datos.promedio}}
+        <ul class="list-group mb-4">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Promedio calculado:</strong>
+                <span class="badge bg-primary rounded-pill fs-6">{{datos.promedio}} kWh</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Posible consumo del siguiente mes:</strong>
+                <span class="badge bg-warning text-dark rounded-pill fs-6">{{datos.consumoSiguienteMes}} kWh</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Tendencia identificada:</strong>
+                <span class="badge bg-dark rounded-pill fs-6">{{datos.tendencia}}</span>
+            </li>
+        </ul>
+        {{/if}}
+
+        {{#if datos.pendiente}}
+        <ul class="list-group mb-4">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Posible consumo:</strong>
+                <span class="badge bg-warning text-dark rounded-pill fs-6">{{datos.consumoSiguienteMes}} kWh</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Valor de la pendiente (m):</strong>
+                <span class="badge bg-secondary rounded-pill fs-6">{{datos.pendiente}}</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Tendencia identificada:</strong>
+                <span class="badge bg-dark rounded-pill fs-6">{{datos.tendencia}}</span>
+            </li>
+        </ul>
+        {{/if}}
+
+        {{#if datos.porcentaje}}
+        <ul class="list-group mb-4">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Posible consumo:</strong>
+                <span class="badge bg-warning text-dark rounded-pill fs-6">{{datos.consumoSiguienteMes}} kWh</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Variación calculada:</strong>
+                <span class="badge bg-info text-dark rounded-pill fs-6">{{datos.porcentaje}}%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Tendencia identificada:</strong>
+                <span class="badge bg-dark rounded-pill fs-6">{{datos.tendencia}}</span>
+            </li>
+        </ul>
+        {{/if}}
+
+        {{#if datos.subidas includeZero=true}}
+        <ul class="list-group mb-4">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Meses con aumento de consumo:</strong>
+                <span class="badge bg-danger rounded-pill fs-6">{{datos.subidas}} meses</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Meses con reducción de consumo:</strong>
+                <span class="badge bg-success rounded-pill fs-6">{{datos.bajadas}} meses</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Posible consumo base:</strong>
+                <span class="badge bg-warning text-dark rounded-pill fs-6">{{datos.consumoSiguienteMes}} kWh</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <strong>Tendencia general identificada:</strong>
+                <span class="badge bg-dark rounded-pill fs-6">{{datos.tendencia}}</span>
+            </li>
+        </ul>
+        {{/if}}
+
+        <div class="mt-4">
+            <a href="/" class="btn btn-outline-secondary btn-lg">&larr; Realizar nuevo cálculo </a>
+        </div>
+    </div>
+</div>
